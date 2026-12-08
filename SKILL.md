@@ -20,7 +20,7 @@ Goal: reach the paywall of a public quiz funnel, then record its structure, plan
 **You need:** a browser the agent can drive (Claude desktop in-app browser, or the claude.ai browser tool). A shell is optional and only used to build the overview page and keep a local copy.
 
 ## Responsible use
-Only audit funnels you are entitled to view. Respect each site's terms, run one funnel at a time at human pace, and never bypass blocks, CAPTCHAs or bot detection. Walking a funnel enters fake data into a live product, which adds noise to the owner's analytics and triggers emails to the address used. Many funnels say on the first screen that continuing means accepting their terms; the walk does continue, so record that line in the report. The Full audit report structure is adapted from the community skill `analyze-quiz`; the rest is original.
+Only audit funnels you are entitled to view. Respect each site's terms, run one funnel at a time at human pace, and never bypass blocks, CAPTCHAs or bot detection. Walking a funnel enters fake data into a live product, which adds noise to the owner's analytics and triggers emails to the address used. Many funnels say on the first screen that continuing means accepting their terms; the walk does continue, so record that line in the report. The Full audit report structure is inspired by the community skill `analyze-quiz` (vasylkhmarenko/claude-skills); no text or code is copied.
 
 ## Files
 - `autopilot.js`: the injected script. Read it once per session.

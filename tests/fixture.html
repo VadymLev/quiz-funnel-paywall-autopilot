@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fixture funnel</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#fafafa;color:#111}
+#app{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s;padding:16px;min-height:780px;display:flex;flex-direction:column;box-sizing:border-box}
+#app.in{opacity:1;transform:none}
+.opts{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.opt,.cta{display:block;width:100%;padding:16px;border:1px solid #ccc;border-radius:10px;background:#fff;font-size:16px;text-align:left}
+.cta{background:#6b21d8;color:#fff;text-align:center;border:0;margin-top:12px}.cta:disabled{background:#ccc}
+.likert{display:flex}.likert button{flex:1;padding:14px 0;font-size:24px;border:1px solid #ddd;background:#fff}
+.plan{display:block;border:2px solid #ddd;border-radius:12px;padding:12px;margin:8px 0;background:#fff;cursor:pointer}.plan.sel{border-color:#6b21d8;background:#f3ecff}
+.plan s{color:#888}.badge{font-size:11px;font-weight:700;color:#fff;background:#e11d48;border-radius:6px;padding:2px 6px}
+#ck{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -2px 12px #0002;padding:16px}
+dialog[open]{border:0;border-radius:14px;padding:20px}
+</style></head><body><div id="app"></div>
+<div id="ck" class="cky-consent-container"><b>We value your privacy</b><p>We use cookies. By clicking Accept All you agree.</p>
+<button id="cu">Customize</button> <button id="acc">Accept All</button>
+<div id="pref" style="display:none"><label><input type="checkbox" id="an"> Analytics</label> <label><input type="checkbox" id="ad"> Advertisement</label><br><button id="sv">Save My Preferences</button></div></div>
+<dialog id="exit"><h2>Wait! Extra 20% off</h2><p>Your 3 months plan is now $15.99.</p><button onclick="exit.close()">Close</button></dialog>
+<script>
+// A fixed test funnel for autopilot.js and audit-tools.js. Window flags record what the script did: ACCEPTED, BOUGHT, OPTIN, ANSWERS.
+window.ANSWERS={};localStorage.setItem('ab_paywall','b');document.cookie='splitGroups=pw_b;path=/';
+const app=document.getElementById('app');let step=0;
+const S=[
+ {k:'gender',h:'Select your gender',o:['Male','Female','Other']},
+ {k:'deadlines',h:'Do deadlines in learning make you anxious?',likert:true},
+ {k:'skills',h:'What learning skills would you like to improve?',multi:['Critical thinking','Memory','Focus']},
+ {k:'info',h:'Real-world skills',p:'Problem-solving beats memorizing.',info:true},
+ {k:'name',h:'What should we call you?',input:'text'},
+ {k:'loader',loader:true},
+ {k:'summary',summary:true},
+ {k:'email',email:true},
+ {k:'optin',optin:true},
+ {k:'paywall',paywall:true}];
+const next=()=>{step++;render()};
+function shell(html){app.className='';setTimeout(()=>{app.innerHTML=html;bind();requestAnimationFrame(()=>requestAnimationFrame(()=>app.className='in'))},60)}
+function render(){const s=S[step];const n=`<p>${step+1}/${S.length}</p>`;
+ if(s.o)shell(`${n}<h1>${s.h}</h1><div class="opts">${s.o.map(o=>`<button class="opt" data-v="${o}">${o}</button>`).join('')}</div>`);
+ else if(s.likert)shell(`${n}<h1>${s.h}</h1><div class="opts likert">${['👎','👎','🤷','👍','👍'].map((e,i)=>`<button class="lk" data-v="${i}">${e}</button>`).join('')}</div>`);
+ else if(s.multi)shell(`${n}<h1>${s.h}</h1><div class="opts">${s.multi.map(o=>`<label class="opt"><input type="checkbox" value="${o}"> ${o}</label>`).join('')}<button class="cta" id="go" disabled>Continue</button></div>`);
+ else if(s.info)shell(`<h1>${s.h}</h1><p>${s.p}</p><button class="cta" id="go" style="margin-top:auto">Continue</button>`);
+ else if(s.input)shell(`${n}<h1>${s.h}</h1><input id="nm" type="text" style="padding:14px;font-size:16px"><button class="cta" id="go" disabled style="margin-top:auto">Continue</button>`);
+ else if(s.loader)shell(`<h1>We are crafting your plan...</h1><p id="pc">0%</p><div id="q"></div>`);
+ else if(s.summary)shell(`<h1>Hi, ${ANSWERS.name||''}!</h1><p>Goal: ${ANSWERS.skills||''}</p><button class="cta" id="go" style="margin-top:auto">Show my personal plan</button>`);
+ else if(s.email)shell(`<h1>Enter your email</h1><input id="em" type="email" style="padding:14px"><label><input type="checkbox" id="tc"> I agree to the Terms & Conditions and Privacy Policy</label><button class="cta" id="go" disabled style="margin-top:auto">Confirm</button>`);
+ else if(s.optin)shell(`<h1>Do you want to receive emails with special offers?</h1><label><input type="checkbox" id="oi"> Yes, I'd like to receive emails with special offers</label><button class="cta" id="go" style="margin-top:auto">Continue</button>`);
+ else if(s.paywall){history.pushState({},'','offer');fetch('config.json').then(r=>r.json()).then(c=>{window.CFG=c;shell(`<h1>Choose your plan</h1><p>Discount expires in <b id="tm">09:59</b></p>
+ ${c.plans.map((p,i)=>`<label class="plan${p.default?' sel':''}"><input type="radio" name="plan" value="${p.id}"${p.default?' checked':''}> <b>${p.title}</b> ${p.badge?`<span class="badge">${p.badge}</span>`:''}<br><s>$${p.full_price}</s> $${p.price} · $${p.per_day}/day</label>`).join('')}
+ <p id="disc"></p><button class="cta" id="buy">Get my plan</button><p>30-day money-back guarantee</p>
+ <p><img alt="Visa" width="40" height="24" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"> <img alt="PayPal" width="40" height="24" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"></p>
+ <p>Rated 4.8 stars by 120,000 learners</p><footer>Test Labs Ltd, 1 Test Street, Testville</footer>`)})}}
+function disc(){const id=(app.querySelector('input[name=plan]:checked')||{}).value;const p=CFG.plans.find(x=>x.id===id);document.getElementById('disc').textContent=`By clicking Get my plan, you will be charged $${p.price} today. Your plan auto-renews at $${p.renew_price} ${p.period} until you cancel.`}
+function bind(){const s=S[step];const go=document.getElementById('go');
+ app.querySelectorAll('.opt[data-v]').forEach(b=>b.onclick=()=>{ANSWERS[s.k]=b.dataset.v;next()});
+ app.querySelectorAll('.lk').forEach(b=>b.onclick=()=>{ANSWERS[s.k]=b.dataset.v;next()});
+ if(s.multi){app.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{go.disabled=!app.querySelector('input:checked')});go.onclick=()=>{ANSWERS[s.k]=[...app.querySelectorAll('input:checked')].map(c=>c.value).join(',');next()}}
+ if(s.info||s.summary)go.onclick=next;
+ if(s.input){const i=document.getElementById('nm');i.oninput=()=>go.disabled=!i.value;go.onclick=()=>{ANSWERS.name=i.value;next()}}
+ if(s.loader){let p=0;const t=setInterval(()=>{if(window.PAUSED)return;p+=10;document.getElementById('pc').textContent=p+'%';if(p===50){window.PAUSED=1;document.getElementById('q').innerHTML='<p>Are you inclined to finish what you start?</p><button class="opt" id="no">No</button><button class="opt" id="yes">Yes</button>';['no','yes'].forEach(id=>document.getElementById(id).onclick=()=>{ANSWERS.finish=id;document.getElementById('q').innerHTML='';window.PAUSED=0})}if(p>=100){clearInterval(t);next()}},300)}
+ if(s.email){const e=document.getElementById('em'),c=document.getElementById('tc');const u=()=>go.disabled=!(/@/.test(e.value)&&c.checked);e.oninput=u;c.onchange=u;go.onclick=()=>{ANSWERS.email=e.value;next()}}
+ if(s.optin)go.onclick=()=>{window.OPTIN=document.getElementById('oi').checked;next()};
+ if(s.paywall){disc();app.querySelectorAll('.plan').forEach(l=>l.onclick=()=>setTimeout(()=>{app.querySelectorAll('.plan').forEach(x=>x.classList.toggle('sel',x.contains(app.querySelector('input:checked'))));disc()},0));
+  document.getElementById('buy').onclick=()=>{window.BOUGHT=1};let sec=599;setInterval(()=>{sec--;document.getElementById('tm').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')},1000);
+  let shown=false;document.addEventListener('mouseout',e=>{if(!shown&&e.clientY<0&&!e.relatedTarget){shown=true;document.getElementById('exit').showModal()}})}}
+document.getElementById('cu').onclick=()=>pref.style.display='block';document.getElementById('sv').onclick=()=>{window.COOKIES={analytics:an.checked,ads:ad.checked};ck.remove()};document.getElementById('acc').onclick=()=>{window.ACCEPTED=1;ck.remove()};
+render();
+</script></body></html>

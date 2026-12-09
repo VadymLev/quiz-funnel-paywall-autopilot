@@ -1,0 +1,14 @@
+{
+  "name": "quiz-funnel-paywall-autopilot",
+  "displayName": "Quiz Funnel Paywall Autopilot",
+  "version": "0.40.0",
+  "description": "Walk a web-to-app quiz funnel to its paywall in a mobile-size browser and audit it: clean screenshots, step table, plans, prices, renewal terms, exit-intent offers, config calls, Figma contact sheet and price history. Fake data, a disclosed email, never purchases.",
+  "author": {
+    "name": "VadymLev",
+    "url": "https://github.com/VadymLev"
+  },
+  "homepage": "https://github.com/VadymLev/quiz-funnel-paywall-autopilot",
+  "repository": "https://github.com/VadymLev/quiz-funnel-paywall-autopilot",
+  "license": "MIT",
+  "keywords": ["quiz funnel", "paywall", "competitive research", "web-to-app", "growth", "pricing"]
+}

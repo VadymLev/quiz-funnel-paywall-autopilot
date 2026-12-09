@@ -44,3 +44,10 @@ Read when the autopilot stalls (`s` 6+) or gates. Act by hand, then re-inject `a
 - Funnel engines repeat across brands (same toggles, paywall path, plan set and renewal). Expect identical structure across variants, but read the plan cards, not a remembered template.
 - Old quiz URLs are often dead (404, redirect to a marketing site, Cloudflare errors): expect about a third unusable.
 - Non-English funnels: add the language's words to `CONT`, `NEG` and `BUY` before running. A back button in an unknown language gets tapped as an option.
+
+## Data tools (v40)
+- `__paywall()` returns `cards_found: 0` when plans are custom widgets or the duration is only in an icon: read the cards by hand (selection only).
+- A plan card that wraps its own buy button is clicked through its radio input or a non-buy child; if a selection click still navigates, `__paywall()` stops and reports it in `notes`.
+- `__export()` types screens by their controls; a loader whose percentage sits below the fold reads as `info`. Fix the type in `steps` by hand.
+- `__netlog()` only sees calls made after injection; pass `true` to re-request earlier same-origin GETs. Full page reloads drop the capture: re-inject.
+- Persona `pick` patterns are case-insensitive regex strings; escape `+` and `(` (for example `'45\\+'`).

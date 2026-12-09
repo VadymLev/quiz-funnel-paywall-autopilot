@@ -4,15 +4,31 @@ A Claude Code skill that walks a web-to-app quiz funnel to its paywall in a mobi
 
 ## Files
 - `SKILL.md` — the instructions Claude follows (entry point).
-- `autopilot.js` — the script injected into the page (v39 adds shot mode for clean Full-audit screenshots).
+- `autopilot.js` — the script injected into the page: walk, shot mode for clean screenshots, persona and branch answers, screen types, `__export()` step table, network capture.
+- `audit-tools.js` — injected on the paywall: `__paywall()` (plans, renewal terms, timers, payment marks, merchant), `__exitProbe()` (exit-intent and downsell check), `__netlog()` (config and price calls), `__storage()` (saved answers, A/B keys).
 - `gotchas.md` — fixes for screens the script cannot pass.
-- `build.py` + `templates/overview.html` — build the overview page and Markdown report from `data.json`.
+- `build.py` + `templates/overview.html` — build the overview page, the Markdown report, a contact sheet for Figma (`contact-sheet.svg`) and, with `--history`, price changes since the previous run.
+- `tests/` — fixture funnel and one-call regression run; see `tests/README.md`.
 
 ## Install
+**As a Claude Code plugin (recommended).** In Claude Code (2.1.275 or later) type:
+```
+/plugin install quiz-funnel-paywall-autopilot --marketplace VadymLev/quiz-funnel-paywall-autopilot
+```
+On older versions, two steps:
+```
+/plugin marketplace add VadymLev/quiz-funnel-paywall-autopilot
+/plugin install quiz-funnel-paywall-autopilot@vadymlev-plugins
+```
+Updates: `/plugin marketplace update vadymlev-plugins`.
+
+**As a plain skill.** Clone into your skills folder:
 ```bash
 git clone https://github.com/VadymLev/quiz-funnel-paywall-autopilot ~/.claude/skills/quiz-funnel-paywall-autopilot
 ```
-Then ask Claude Code something like "Full audit of <funnel url>".
+Use one route, not both, or the skill loads twice.
+
+**Then** start a new session and ask something like "Full audit of <funnel url>". You need a browser Claude can drive (the Claude desktop app's built-in browser or Claude in Chrome) and `python3` for the report.
 
 ## Responsible use
 - Only audit funnels you are entitled to view, and respect each site's terms.

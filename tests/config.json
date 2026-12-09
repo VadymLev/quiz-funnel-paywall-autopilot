@@ -1,0 +1,4 @@
+{"experiment":"paywall_test_b","currency":"USD","plans":[
+ {"id":"1m","title":"1 month","price":9.99,"full_price":19.99,"renew_price":19.99,"period":"every month","per_day":"0.33"},
+ {"id":"3m","title":"3 months","price":19.99,"full_price":39.99,"renew_price":39.99,"period":"every 3 months","per_day":"0.22","badge":"MOST POPULAR","default":true},
+ {"id":"12m","title":"12 months","price":49.99,"full_price":89.99,"renew_price":89.99,"period":"every 12 months","per_day":"0.14"}]}

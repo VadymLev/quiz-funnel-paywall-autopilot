@@ -1,0 +1,17 @@
+{
+  "name": "vadymlev-plugins",
+  "description": "Claude Code plugins by VadymLev",
+  "owner": {
+    "name": "VadymLev",
+    "url": "https://github.com/VadymLev"
+  },
+  "plugins": [
+    {
+      "name": "quiz-funnel-paywall-autopilot",
+      "source": "./",
+      "description": "Audit web-to-app quiz funnels up to the paywall: screenshots, plans, prices, renewal terms and changes over time.",
+      "category": "research",
+      "tags": ["quiz funnel", "paywall", "pricing"]
+    }
+  ]
+}
